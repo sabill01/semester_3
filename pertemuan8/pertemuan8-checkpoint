@@ -1,0 +1,192 @@
+{
+ "cells": [
+  {
+   "cell_type": "code",
+   "execution_count": 1,
+   "id": "c3b10297-6dbf-4d9b-bdce-ca0dec958af8",
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "=== a. String Arrays (Indexing) ===\n",
+      "Index ke-2 : l\n",
+      "Index ke-4 : o\n",
+      "Index ke-8 : r\n",
+      "Index ke-10: d\n",
+      "\n"
+     ]
+    }
+   ],
+   "source": [
+    "print(\"=== a. String Arrays (Indexing) ===\")\n",
+    "a = \"Hello World\"\n",
+    "\n",
+    "# Ingat: Index dimulai dari 0\n",
+    "# H(0) e(1) l(2) l(3) o(4) (5) W(6) o(7) r(8) l(9) d(10)\n",
+    "print(\"Index ke-2 :\", a[2])\n",
+    "print(\"Index ke-4 :\", a[4])\n",
+    "print(\"Index ke-8 :\", a[8])\n",
+    "print(\"Index ke-10:\", a[10])\n",
+    "print()"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 2,
+   "id": "73a5e81f-10ee-43a1-9b28-a980f73b58d5",
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "=== b. String Range (Slicing) ===\n",
+      "a[0:5]  : Hello\n",
+      "a[6:]   : World\n",
+      "a[:8]   : Hello Wo\n",
+      "a[6:9]  : Wor\n",
+      "\n"
+     ]
+    }
+   ],
+   "source": [
+    "print(\"=== b. String Range (Slicing) ===\")\n",
+    "a = \"Hello World\"\n",
+    "\n",
+    "# Mengambil dari index 0 sampai sebelum index 5 (0,1,2,3,4)\n",
+    "print(\"a[0:5]  :\", a[0:5]) \n",
+    "\n",
+    "# Mengambil dari index 6 sampai akhir\n",
+    "print(\"a[6:]   :\", a[6:])  \n",
+    "\n",
+    "# Mengambil dari index 0 sampai sebelum index 8\n",
+    "print(\"a[:8]   :\", a[:8])  \n",
+    "\n",
+    "# Mengambil dari index 6 sampai sebelum index 9\n",
+    "print(\"a[6:9]  :\", a[6:9]) \n",
+    "print()"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 3,
+   "id": "75aefb8f-86bd-4851-b4aa-b93d0ca2a417",
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "=== c. Lowercase, Uppercase, Replace ===\n",
+      "Lowercase : hello world\n",
+      "Uppercase : HELLO WORLD\n",
+      "Replace   : Hello Python\n",
+      "\n"
+     ]
+    }
+   ],
+   "source": [
+    "print(\"=== c. Lowercase, Uppercase, Replace ===\")\n",
+    "a = \"Hello World\"\n",
+    "\n",
+    "# Lowercase (huruf kecil semua)\n",
+    "lowercase = a.lower()\n",
+    "print(\"Lowercase :\", lowercase)\n",
+    "\n",
+    "# Uppercase (huruf besar semua)\n",
+    "uppercase = a.upper()\n",
+    "print(\"Uppercase :\", uppercase)\n",
+    "\n",
+    "# Replace (mengganti 'World' menjadi 'Python')\n",
+    "replace_string = a.replace(\"World\", \"Python\")\n",
+    "print(\"Replace   :\", replace_string)\n",
+    "print()"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 4,
+   "id": "7d30fdbd-f8ac-4a1c-a9f2-ad4429ddc356",
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "=== d. Enkripsi Caesar Cipher ===\n",
+      "Teks Asli       : Hello World\n",
+      "Terenkripsi (+3) : Khoor Zruog\n",
+      "Terdekripsi     : Hello World\n"
+     ]
+    }
+   ],
+   "source": [
+    "print(\"=== d. Enkripsi Caesar Cipher ===\")\n",
+    "\n",
+    "def caesar_cipher(teks, geser):\n",
+    "    hasil = \"\"\n",
+    "    \n",
+    "    # Lakukan perulangan untuk setiap karakter dalam teks\n",
+    "    for karakter in teks:\n",
+    "        # Cek apakah karakter adalah huruf kapital\n",
+    "        if karakter.isupper():\n",
+    "            # Rumus: (posisi_ascii - ascii_A + geser) % 26 + ascii_A\n",
+    "            hasil += chr((ord(karakter) - 65 + geser) % 26 + 65)\n",
+    "        \n",
+    "        # Cek apakah karakter adalah huruf kecil\n",
+    "        elif karakter.islower():\n",
+    "            # Rumus: (posisi_ascii - ascii_a + geser) % 26 + ascii_a\n",
+    "            hasil += chr((ord(karakter) - 97 + geser) % 26 + 97)\n",
+    "        \n",
+    "        # Jika bukan huruf (misal spasi atau tanda baca), biarkan saja\n",
+    "        else:\n",
+    "            hasil += karakter\n",
+    "            \n",
+    "    return hasil\n",
+    "\n",
+    "# --- Pengujian ---\n",
+    "teks_asli = \"Hello World\"\n",
+    "kunci_geser = 3 # Menggeser 3 huruf ke depan (H -> K, e -> h, dst)\n",
+    "\n",
+    "teks_terenkripsi = caesar_cipher(teks_asli, kunci_geser)\n",
+    "print(\"Teks Asli       :\", teks_asli)\n",
+    "print(f\"Terenkripsi (+{kunci_geser}) :\", teks_terenkripsi)\n",
+    "\n",
+    "# Untuk mendekripsi, kita tinggal menggeser ke arah sebaliknya (nilai minus)\n",
+    "teks_terdekripsi = caesar_cipher(teks_terenkripsi, -kunci_geser)\n",
+    "print(\"Terdekripsi     :\", teks_terdekripsi)"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "a2b4aea6-7d82-48d3-9d7a-9c9c72b973c4",
+   "metadata": {},
+   "outputs": [],
+   "source": []
+  }
+ ],
+ "metadata": {
+  "kernelspec": {
+   "display_name": "Python 3 (ipykernel)",
+   "language": "python",
+   "name": "python3"
+  },
+  "language_info": {
+   "codemirror_mode": {
+    "name": "ipython",
+    "version": 3
+   },
+   "file_extension": ".py",
+   "mimetype": "text/x-python",
+   "name": "python",
+   "nbconvert_exporter": "python",
+   "pygments_lexer": "ipython3",
+   "version": "3.11.9"
+  }
+ },
+ "nbformat": 4,
+ "nbformat_minor": 5
+}
